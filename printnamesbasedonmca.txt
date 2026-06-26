@@ -1,0 +1,22 @@
+section .data
+	database db "25112048 PRASAD LAXMAN SUTAR M MCA",10
+		db "25111042 YASH SDFSD GADE M MSC",10
+		db "25112049 AMOL SANTOSH PANTANGRAO M MCA",10,0
+		
+	len equ $-database
+
+section .text
+	global main
+
+main:
+	mov edi,database
+	mov al,' '
+	repnz scasb
+	mov ecx,edi
+	repnz scasb
+	mov edx,edi
+	sub edx,ecx
+	mov eax,4
+	mov ebx,1
+	int 0x80
+	ret
